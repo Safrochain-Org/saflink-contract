@@ -1,0 +1,23 @@
+# Rust / CosmWasm
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# WASM artifacts (keep checksums, ignore binaries until release)
+artifacts/*.wasm
+
+# Deployment secrets and state
+.env
+.env.*
+!deployment/.env.*.example
+deployment/state/
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node (doc tooling)
+node_modules/

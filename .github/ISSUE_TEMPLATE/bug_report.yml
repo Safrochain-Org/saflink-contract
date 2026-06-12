@@ -1,0 +1,72 @@
+name: Bug report
+description: Report something broken or not working as expected.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please search [existing issues](https://github.com/Safrochain-Org/saflink-contract/issues) first.
+
+        **Do not use this form for security vulnerabilities.** See [SECURITY.md](https://github.com/Safrochain-Org/saflink-contract/blob/main/SECURITY.md).
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+      placeholder: Name resolution returns wrong address for dan.saf on testnet.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      placeholder: Resolution should return the registered owner address.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Register name dan.saf on testnet
+        2. Query get_address with input "dan"
+        3. Observe incorrect address
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - CosmWasm contract
+        - Deployment scripts
+        - Documentation
+        - Specification
+        - CI / tooling
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Contract code ID, commit SHA, or `main`.
+      placeholder: code_id 42 or abc1234
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - Network: safro-testnet-1
+        - Contract: addr_safro1...
+    validations:
+      required: true

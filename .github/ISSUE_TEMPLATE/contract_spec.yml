@@ -1,0 +1,46 @@
+name: Contract specification change
+description: Propose a change to the contract API or state schema.
+title: "spec: "
+labels: ["spec"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Specification changes may affect [saflink-sdk](https://github.com/Safrochain-Org/saflink-sdk).
+        Include migration impact for deployed contracts.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is changing and why?
+    validations:
+      required: true
+
+  - type: textarea
+    id: api_changes
+    attributes:
+      label: API changes
+      description: New or modified ExecuteMsg / QueryMsg definitions.
+      placeholder: |
+        ExecuteMsg::RegisterName — add optional `referrer` field
+    validations:
+      required: true
+
+  - type: textarea
+    id: migration
+    attributes:
+      label: Migration impact
+      description: Can existing deployments migrate? Breaking changes?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: docs
+    attributes:
+      label: Documentation updates needed
+      options:
+        - label: CONTRACT_API.md
+        - label: STATE_SCHEMA.md
+        - label: FEES_AND_GOVERNANCE.md
+        - label: SDK API_REFERENCE.md (cross-repo)
