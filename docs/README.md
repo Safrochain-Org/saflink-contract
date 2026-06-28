@@ -1,6 +1,6 @@
-# SAFLink Contract Documentation
+# SafHandle Contract Documentation
 
-Welcome to the SAFLink CosmWasm registry documentation. Read in the order below for a complete understanding.
+Welcome to the SafHandle CosmWasm registry documentation. Read in the order below for a complete understanding.
 
 ## Reading order
 
@@ -21,5 +21,5 @@ Welcome to the SAFLink CosmWasm registry documentation. Read in the order below 
 
 ## Related
 
-- SDK documentation: [saflink-sdk](https://github.com/Safrochain-Org/saflink-sdk/tree/main/docs)
+- SDK documentation: [safhandle-sdk](https://github.com/Safrochain-Org/safhandle-sdk/tree/main/docs)
 - Network config: [../config/](../config/)

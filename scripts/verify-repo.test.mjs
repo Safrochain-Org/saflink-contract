@@ -8,17 +8,17 @@ const root = new URL("..", import.meta.url).pathname;
 test("package.json declares MIT license", () => {
   const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   assert.equal(pkg.license, "MIT");
-  assert.match(pkg.repository.url, /saflink-contract/);
+  assert.match(pkg.repository.url, /safhandle-contract/);
 });
 
 test("CI workflow exists", () => {
   assert.ok(existsSync(join(root, ".github/workflows/ci.yml")));
 });
 
-test("network config includes saflink fees", () => {
+test("network config includes safhandle fees", () => {
   const testnet = JSON.parse(readFileSync(join(root, "config/testnet.json"), "utf8"));
-  assert.equal(testnet.saflink.nameRegistrationFeeUsaf, "50000000");
-  assert.equal(testnet.saflink.phoneLinkFeeUsaf, "100000000");
+  assert.equal(testnet.safhandle.nameRegistrationFeeUsaf, "50000000");
+  assert.equal(testnet.safhandle.phoneLinkFeeUsaf, "100000000");
   assert.equal(testnet.chainId, "safro-testnet-1");
 });
 

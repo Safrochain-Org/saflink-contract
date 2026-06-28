@@ -43,7 +43,7 @@ const contentChecks = [
   },
   {
     file: "README.md",
-    includes: ["SAFLink", "MIT", "SECURITY.md", "CONTRIBUTING.md", "HOW_IT_WORKS.md", "saflink-sdk"],
+    includes: ["SafHandle", "MIT", "SECURITY.md", "CONTRIBUTING.md", "HOW_IT_WORKS.md", "safhandle-sdk"],
   },
   {
     file: "docs/HOW_IT_WORKS.md",

@@ -1,6 +1,6 @@
-# How SAFLink Works
+# How SafHandle Works
 
-SAFLink is a **name and phone registry** on Safrochain. Users register human-readable identifiers that resolve to `addr_safro` wallet addresses. Any wallet, dApp, or block explorer can query the registry without trusting a centralized server.
+SafHandle is a **name and phone registry** on Safrochain. Users register human-readable identifiers that resolve to `addr_safro` wallet addresses. Any wallet, dApp, or block explorer can query the registry without trusting a centralized server.
 
 ## The problem
 
@@ -20,7 +20,7 @@ Register a short name or phone number on-chain. Send SAF to `john.saf` instead o
 
 Alice wants `john.saf` linked to her wallet `addr_safro1alice...`.
 
-1. Alice opens a SAFLink-enabled wallet or dApp.
+1. Alice opens a SafHandle-enabled wallet or dApp.
 2. She submits `register_name` with the normalized name `john.saf`.
 3. She attaches **50 SAF** (50,000,000 `usaf`) as the registration fee.
 4. The contract stores `john.saf → addr_safro1alice...` and sends the fee to the **dev module wallet**.
@@ -29,7 +29,7 @@ Alice wants `john.saf` linked to her wallet `addr_safro1alice...`.
 
 Bob wants to pay Alice. He types `john` in his wallet send form.
 
-1. The wallet calls `get_address({ input: "john" })` on the SAFLink contract.
+1. The wallet calls `get_address({ input: "john" })` on the SafHandle contract.
 2. The contract normalizes `john` to `john.saf`, looks up the record, and returns `addr_safro1alice...`.
 3. Bob confirms and sends SAF to the resolved address.
 
@@ -59,16 +59,16 @@ Alice sells or gifts `john.saf` to Carol.
 
 Phone inputs must be valid **E.164** format (leading `+`, country code, subscriber number).
 
-## Who uses SAFLink
+## Who uses SafHandle
 
 | Actor | Usage |
 | --- | --- |
 | **Wallets** | Resolve names in send flows; register on behalf of users |
 | **dApps** (Safroutine Hub, etc.) | Display `@john.saf` profiles; accept name-based payments |
 | **Explorers** | Show reverse lookup from address to registered names |
-| **SDK integrators** | Use [saflink-sdk](https://github.com/Safrochain-Org/saflink-sdk) for typed clients |
+| **SDK integrators** | Use [safhandle-sdk](https://github.com/Safrochain-Org/safhandle-sdk) for typed clients |
 
-## What SAFLink is not
+## What SafHandle is not
 
 - Not a DNS replacement — names are Safrochain-specific
 - Not a phone carrier — verification is deferred to Phase 2 off-chain oracle

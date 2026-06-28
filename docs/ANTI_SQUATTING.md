@@ -1,6 +1,6 @@
 # Anti-Squatting Protections
 
-SAFLink uses economic and policy mechanisms to reduce name and phone squatting without a centralized approval process.
+SafHandle uses economic and policy mechanisms to reduce name and phone squatting without a centralized approval process.
 
 ## Economic barriers
 
@@ -28,7 +28,7 @@ See [NAME_RULES.md](./NAME_RULES.md) for full validation rules.
 
 Governance maintains a reserved list blocking registration of:
 
-- Protocol identifiers (`safrochain`, `saflink`, `gov`)
+- Protocol identifiers (`safrochain`, `safhandle`, `gov`)
 - Role names (`admin`, `treasury`, `validator`)
 - Infrastructure terms (`api`, `rpc`, `explorer`)
 
@@ -78,7 +78,7 @@ Squatting of trademarked names is a social/governance issue, not a contract bug.
 
 ## Comparison to other name services
 
-| Approach | SAFLink |
+| Approach | SafHandle |
 | --- | --- |
 | Auction-based (ENS) | Fixed fee (simpler for African market) |
 | Free registration | No (invites squatting) |

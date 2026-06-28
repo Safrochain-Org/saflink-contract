@@ -1,6 +1,6 @@
 # Fees and Governance
 
-SAFLink charges fixed fees for registration actions. Fees are paid in `usaf` (6 decimals) and routed to the **dev module wallet**. Amounts are **governance-updatable** without redeploying the contract (via `UpdateConfig`).
+SafHandle charges fixed fees for registration actions. Fees are paid in `usaf` (6 decimals) and routed to the **dev module wallet**. Amounts are **governance-updatable** without redeploying the contract (via `UpdateConfig`).
 
 ## Default fees
 
@@ -24,7 +24,7 @@ These defaults are set at `instantiate` and mirrored in [config/testnet.json](..
 
 | Property | Value |
 | --- | --- |
-| Purpose | Receives all SAFLink registration revenue |
+| Purpose | Receives all SafHandle registration revenue |
 | Set at | `instantiate` via `dev_module_wallet` |
 | Updatable | Yes, via governance `UpdateConfig` |
 | Typical holder | Safrochain development fund / module treasury account |
@@ -58,7 +58,7 @@ sequenceDiagram
 
 ### Proposal example (conceptual)
 
-A governance proposal contains a `WasmMsg::Execute` targeting the SAFLink contract:
+A governance proposal contains a `WasmMsg::Execute` targeting the SafHandle contract:
 
 ```json
 {
@@ -85,7 +85,7 @@ If passed, name registration becomes **75 SAF**.
 
 ## No burn mechanism
 
-Fees are **not burned**. 100% of collected fees go to the dev module wallet. This funds ongoing SAFLink development and Safrochain ecosystem tooling.
+Fees are **not burned**. 100% of collected fees go to the dev module wallet. This funds ongoing SafHandle development and Safrochain ecosystem tooling.
 
 ## Fee display in wallets
 

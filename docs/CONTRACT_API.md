@@ -1,6 +1,6 @@
 # Contract API Reference
 
-Message definitions for the SAFLink CosmWasm contract. Types use `cosmwasm-schema` (`#[cw_serde]`). Amounts are in `usaf` (6 decimal places).
+Message definitions for the SafHandle CosmWasm contract. Types use `cosmwasm-schema` (`#[cw_serde]`). Amounts are in `usaf` (6 decimal places).
 
 ## InstantiateMsg
 
@@ -251,4 +251,4 @@ Return full record for a phone including owner and verification status.
 
 ## SDK mapping
 
-See [saflink-sdk API reference](https://github.com/Safrochain-Org/saflink-sdk/blob/main/docs/API_REFERENCE.md) for TypeScript client methods that wrap these messages.
+See [safhandle-sdk API reference](https://github.com/Safrochain-Org/safhandle-sdk/blob/main/docs/API_REFERENCE.md) for TypeScript client methods that wrap these messages.

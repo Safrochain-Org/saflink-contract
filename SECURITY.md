@@ -19,7 +19,7 @@ Report privately so we can investigate and patch before disclosure.
 | Channel | Details |
 | --- | --- |
 | **Email** | [security@safrochain.com](mailto:security@safrochain.com) |
-| **Subject** | `[saflink-contract] Brief description` |
+| **Subject** | `[safhandle-contract] Brief description` |
 | **PGP** | Available on request |
 
 ### What to include

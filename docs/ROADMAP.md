@@ -1,6 +1,6 @@
 # Roadmap
 
-Implementation phases for SAFLink contract and ecosystem.
+Implementation phases for SafHandle contract and ecosystem.
 
 ## Phase 1 — Specification (current)
 
@@ -17,7 +17,7 @@ Implementation phases for SAFLink contract and ecosystem.
 
 **Target: Q3 2026**
 
-- [ ] CosmWasm contract (`contracts/saflink/`)
+- [ ] CosmWasm contract (`contracts/safhandle/`)
 - [ ] Unit tests and `cw-multi-test` integration tests
 - [ ] WASM optimizer build pipeline
 - [ ] Deployment scripts (`deployment/`)
@@ -30,7 +30,7 @@ Implementation phases for SAFLink contract and ecosystem.
 
 - [ ] Deploy to `safro-testnet-1`
 - [ ] Update [config/testnet.json](../config/testnet.json) with contract address
-- [ ] SDK testnet integration ([saflink-sdk](https://github.com/Safrochain-Org/saflink-sdk))
+- [ ] SDK testnet integration ([safhandle-sdk](https://github.com/Safrochain-Org/safhandle-sdk))
 - [ ] Wallet partner integrations (beta)
 - [ ] Community testing and feedback
 
@@ -66,4 +66,4 @@ Pick an unclaimed item and open an issue or PR. See [CONTRIBUTING.md](../CONTRIB
 
 ## Milestone tracking
 
-Milestones are tracked via [GitHub Milestones](https://github.com/Safrochain-Org/saflink-contract/milestones) once the repository is published.
+Milestones are tracked via [GitHub Milestones](https://github.com/Safrochain-Org/safhandle-contract/milestones) once the repository is published.

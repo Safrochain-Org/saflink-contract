@@ -1,15 +1,15 @@
 {
-  "name": "@safrochain/saflink-contract",
+  "name": "@safrochain/safhandle-contract",
   "version": "0.0.0",
-  "description": "SAFLink CosmWasm registry — short names and phone links on Safrochain",
+  "description": "SafHandle CosmWasm registry — short names and phone links on Safrochain",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Safrochain-Org/saflink-contract.git"
+    "url": "https://github.com/Safrochain-Org/safhandle-contract.git"
   },
-  "homepage": "https://github.com/Safrochain-Org/saflink-contract#readme",
+  "homepage": "https://github.com/Safrochain-Org/safhandle-contract#readme",
   "bugs": {
-    "url": "https://github.com/Safrochain-Org/saflink-contract/issues"
+    "url": "https://github.com/Safrochain-Org/safhandle-contract/issues"
   },
   "keywords": [
     "safrochain",
@@ -17,7 +17,7 @@
     "name-service",
     "phone-link",
     "cosmos",
-    "saflink"
+    "safhandle"
   ],
   "engines": {
     "node": ">=20"

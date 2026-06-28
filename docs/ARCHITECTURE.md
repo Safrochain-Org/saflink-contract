@@ -1,6 +1,6 @@
-# SAFLink Architecture
+# SafHandle Architecture
 
-SAFLink is a single **CosmWasm smart contract** deployed on Safrochain. It maintains two registries (short names and phone numbers), enforces fees, and exposes governance-updatable configuration.
+SafHandle is a single **CosmWasm smart contract** deployed on Safrochain. It maintains two registries (short names and phone numbers), enforces fees, and exposes governance-updatable configuration.
 
 ## High-level diagram
 
@@ -10,7 +10,7 @@ flowchart TB
         Wallet[Wallet_or_dApp]
     end
     subgraph chain [Safrochain]
-        Contract[SAFLink_CosmWasm_Registry]
+        Contract[SafHandle_CosmWasm_Registry]
         Gov[Governance_Module]
         DevWallet[Dev_Module_Wallet]
     end
@@ -27,7 +27,7 @@ flowchart TB
 
 ## Components
 
-### SAFLink contract
+### SafHandle contract
 
 | Responsibility | Details |
 | --- | --- |
@@ -60,7 +60,7 @@ All registration fees flow to a single **dev module wallet** account configured 
 
 ### SDK layer (separate repo)
 
-The [saflink-sdk](https://github.com/Safrochain-Org/saflink-sdk) wraps contract queries and executes for wallets and dApps. It is not part of this contract repository but consumes the same message schema.
+The [safhandle-sdk](https://github.com/Safrochain-Org/safhandle-sdk) wraps contract queries and executes for wallets and dApps. It is not part of this contract repository but consumes the same message schema.
 
 ### Phone verification (Phase 2)
 
@@ -100,8 +100,8 @@ sequenceDiagram
 
 | Environment | Chain ID | Contract |
 | --- | --- | --- |
-| Testnet | `safro-testnet-1` | One SAFLink instance per network |
-| Mainnet | `safrochain-1` | One SAFLink instance per network |
+| Testnet | `safro-testnet-1` | One SafHandle instance per network |
+| Mainnet | `safrochain-1` | One SafHandle instance per network |
 
 Contract address is recorded in [config/testnet.json](../config/testnet.json) and [config/mainnet.json](../config/mainnet.json) after deployment.
 

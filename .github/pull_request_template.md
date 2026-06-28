@@ -40,4 +40,4 @@
 
 - [ ] `README.md` or `docs/` updated (if user-facing)
 - [ ] `CHANGELOG.md` updated under `[Unreleased]`
-- [ ] Impact on [saflink-sdk](https://github.com/Safrochain-Org/saflink-sdk) noted (if API changed)
+- [ ] Impact on [safhandle-sdk](https://github.com/Safrochain-Org/safhandle-sdk) noted (if API changed)

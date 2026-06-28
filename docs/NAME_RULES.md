@@ -46,7 +46,7 @@ The following categories are blocked at registration:
 
 | Category | Examples |
 | --- | --- |
-| Protocol | `safrochain`, `safro`, `saflink`, `gov`, `admin` |
+| Protocol | `safrochain`, `safro`, `safhandle`, `gov`, `admin` |
 | Infrastructure | `validator`, `faucet`, `treasury`, `dev` |
 | TLD-like | `www`, `api`, `rpc`, `explorer` |
 | Numeric-only | `123`, `000` |

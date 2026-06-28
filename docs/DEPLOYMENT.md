@@ -1,6 +1,6 @@
 # Deployment Guide
 
-Target deployment workflow for the SAFLink CosmWasm contract on Safrochain testnet and mainnet. **Shell scripts are documented here but not yet implemented** — this phase is specification only.
+Target deployment workflow for the SafHandle CosmWasm contract on Safrochain testnet and mainnet. **Shell scripts are documented here but not yet implemented** — this phase is specification only.
 
 ## Prerequisites
 
@@ -55,7 +55,7 @@ cp deployment/.env.testnet.example deployment/.env.testnet
 docker run --rm -v "$(pwd)":/code \
   cosmwasm/optimizer:0.16.0
 
-# Output: artifacts/saflink.wasm + artifacts/checksums.txt
+# Output: artifacts/safhandle.wasm + artifacts/checksums.txt
 ```
 
 ## Deploy steps
@@ -69,7 +69,7 @@ docker run --rm -v "$(pwd)":/code \
 ### 2. Store code
 
 ```bash
-safrochaind tx wasm store artifacts/saflink.wasm \
+safrochaind tx wasm store artifacts/safhandle.wasm \
   --from deployer \
   --chain-id safro-testnet-1 \
   --gas auto \
@@ -93,7 +93,7 @@ Record `code_id` in `deployment/state/testnet.json`.
 
 ```bash
 safrochaind tx wasm instantiate <CODE_ID> '<INSTANTIATE_JSON>' \
-  --label "saflink-registry-v1" \
+  --label "safhandle-registry-v1" \
   --admin <MIGRATION_ADMIN> \
   --from deployer \
   --chain-id safro-testnet-1 \

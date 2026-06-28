@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting a bug. Please search [existing issues](https://github.com/Safrochain-Org/saflink-contract/issues) first.
+        Thanks for reporting a bug. Please search [existing issues](https://github.com/Safrochain-Org/safhandle-contract/issues) first.
 
-        **Do not use this form for security vulnerabilities.** See [SECURITY.md](https://github.com/Safrochain-Org/saflink-contract/blob/main/SECURITY.md).
+        **Do not use this form for security vulnerabilities.** See [SECURITY.md](https://github.com/Safrochain-Org/safhandle-contract/blob/main/SECURITY.md).
 
   - type: textarea
     id: description

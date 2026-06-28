@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="${REPO_URL:-https://github.com/Safrochain-Org/saflink-contract.git}"
+REPO_URL="${REPO_URL:-https://github.com/Safrochain-Org/safhandle-contract.git}"
 BRANCH="${BRANCH:-main}"
 
 if [[ -d .git ]]; then
@@ -12,9 +12,9 @@ fi
 git init -b "$BRANCH"
 git add .
 git commit -m "$(cat <<'EOF'
-chore: initial SAFLink contract documentation scaffold
+chore: initial SafHandle contract documentation scaffold
 
-Open-source specification and repository structure for the SAFLink
+Open-source specification and repository structure for the SafHandle
 CosmWasm name and phone registry on Safrochain.
 EOF
 )"

@@ -1,6 +1,6 @@
 # Phone Linking
 
-SAFLink supports linking **E.164 phone numbers** to `addr_safro` wallet addresses. Phone links are stored **on-chain from Phase 1**. Mobile number **verification is deferred to Phase 2** via an off-chain service.
+SafHandle supports linking **E.164 phone numbers** to `addr_safro` wallet addresses. Phone links are stored **on-chain from Phase 1**. Mobile number **verification is deferred to Phase 2** via an off-chain service.
 
 ## Overview
 
@@ -106,7 +106,7 @@ Each E.164 number is globally unique in the registry. First successful `link_pho
 
 ## SDK integration
 
-See [saflink-sdk PHONE_VERIFICATION.md](https://github.com/Safrochain-Org/saflink-sdk/blob/main/docs/PHONE_VERIFICATION.md) for client-side integration guidance.
+See [safhandle-sdk PHONE_VERIFICATION.md](https://github.com/Safrochain-Org/safhandle-sdk/blob/main/docs/PHONE_VERIFICATION.md) for client-side integration guidance.
 
 ## Related
 

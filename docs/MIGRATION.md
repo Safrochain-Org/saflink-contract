@@ -1,6 +1,6 @@
 # Contract Migration
 
-Strategy for upgrading the SAFLink contract after initial deployment without losing registry data.
+Strategy for upgrading the SafHandle contract after initial deployment without losing registry data.
 
 ## Migration admin
 
@@ -44,7 +44,7 @@ Migration messages should be **additive only** — never delete user registratio
 docker run --rm -v "$(pwd)":/code cosmwasm/optimizer:0.16.0
 
 # 2. Store new code
-safrochaind tx wasm store artifacts/saflink.wasm ...
+safrochaind tx wasm store artifacts/safhandle.wasm ...
 
 # 3. Migrate
 safrochaind tx wasm migrate <CONTRACT_ADDR> <NEW_CODE_ID> '<MIGRATE_JSON>' \
@@ -74,7 +74,7 @@ Test migrations thoroughly on testnet first.
 
 Mainnet migrations should go through governance:
 
-1. **Title:** SAFLink Contract Migration v1.x → v1.y
+1. **Title:** SafHandle Contract Migration v1.x → v1.y
 2. **Description:** Summary of changes, audit link, testnet code ID
 3. **Messages:** `WasmMsg::Migrate` with new code ID and migrate payload
 4. **Voting period:** Standard governance parameters

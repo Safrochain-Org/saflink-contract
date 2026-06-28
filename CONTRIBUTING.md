@@ -1,4 +1,4 @@
-# Contributing to SAFLink Contract
+# Contributing to SafHandle Contract
 
 Thank you for helping build human-friendly payments on Safrochain. This guide explains how to contribute to the CosmWasm registry specification and, later, the contract implementation.
 
@@ -30,8 +30,8 @@ Thank you for helping build human-friendly payments on Safrochain. This guide ex
 ## Setup
 
 ```bash
-git clone https://github.com/<your-fork>/saflink-contract.git
-cd saflink-contract
+git clone https://github.com/<your-fork>/safhandle-contract.git
+cd safhandle-contract
 nvm use
 npm install
 npm run verify
@@ -62,7 +62,7 @@ type(scope): short description
 
 - Fill out the PR template completely.
 - Link related issues when applicable.
-- For specification changes, note impact on [saflink-sdk](https://github.com/Safrochain-Org/saflink-sdk).
+- For specification changes, note impact on [safhandle-sdk](https://github.com/Safrochain-Org/safhandle-sdk).
 - Ensure `npm run verify` passes before requesting review.
 
 ## Contract conventions (implementation phase)
@@ -80,4 +80,4 @@ This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md). Be respectf
 
 ## Questions
 
-Open a [Discussion](https://github.com/Safrochain-Org/saflink-contract/discussions) or issue with the `question` label.
+Open a [Discussion](https://github.com/Safrochain-Org/safhandle-contract/discussions) or issue with the `question` label.

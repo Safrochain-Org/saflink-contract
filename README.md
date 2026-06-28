@@ -1,14 +1,14 @@
 <p align="center">
-  <strong>SAFLink Contract</strong><br>
+  <strong>SafHandle Contract</strong><br>
   On-chain short names and phone links for Safrochain
 </p>
 
 <p align="center">
-  <a href="https://github.com/Safrochain-Org/saflink-contract/blob/main/LICENSE">
+  <a href="https://github.com/Safrochain-Org/safhandle-contract/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT">
   </a>
-  <a href="https://github.com/Safrochain-Org/saflink-contract/actions">
-    <img src="https://github.com/Safrochain-Org/saflink-contract/actions/workflows/ci.yml/badge.svg" alt="CI">
+  <a href="https://github.com/Safrochain-Org/safhandle-contract/actions">
+    <img src="https://github.com/Safrochain-Org/safhandle-contract/actions/workflows/ci.yml/badge.svg" alt="CI">
   </a>
   <a href="https://safrochain.com">
     <img src="https://img.shields.io/badge/built%20on-Safrochain-6C3CE0" alt="Built on Safrochain">
@@ -19,13 +19,13 @@
 
 > **Status: Specification / Documentation phase.** CosmWasm source code and deployment artifacts will be added in a follow-up milestone. This repository defines the on-chain registry design and open-source project structure.
 
-**SAFLink** lets users send SAF to short names like `john.saf` or phone numbers like `+243899123456` instead of long `addr_safro1...` addresses. This repository contains the **CosmWasm smart contract** specification and deployment documentation.
+**SafHandle** lets users send SAF to short names like `john.saf` or phone numbers like `+243899123456` instead of long `addr_safro1...` addresses. This repository contains the **CosmWasm smart contract** specification and deployment documentation.
 
 > **Read the full explanation:** [docs/HOW_IT_WORKS.md](./docs/HOW_IT_WORKS.md)
 
-## Why SAFLink
+## Why SafHandle
 
-| Problem | SAFLink solution |
+| Problem | SafHandle solution |
 | --- | --- |
 | Long, error-prone wallet addresses | Human-readable short names (`john`, `john.saf`) |
 | Copy-paste friction in P2P payments | Resolve a name or phone to `addr_safro` in one query |
@@ -43,7 +43,7 @@ Anyone calls get_address  →  contract returns wallet address
 sequenceDiagram
     participant User as User
     participant Wallet as Wallet
-    participant Contract as SAFLink_Contract
+    participant Contract as SafHandle_Contract
     participant Dev as Dev_Module_Wallet
 
     User->>Wallet: Register john.saf
@@ -86,7 +86,7 @@ Fees are **governance-updatable**. See [docs/FEES_AND_GOVERNANCE.md](./docs/FEES
 ## Planned repository layout
 
 ```text
-contracts/saflink/
+contracts/safhandle/
 ├── Cargo.toml
 ├── src/
 │   ├── contract.rs
@@ -120,7 +120,7 @@ See [config/](./config/) for RPC endpoints and fee defaults.
 
 | Repository | Description |
 | --- | --- |
-| [saflink-sdk](https://github.com/Safrochain-Org/saflink-sdk) | TypeScript/JavaScript client for wallets and dApps |
+| [safhandle-sdk](https://github.com/Safrochain-Org/safhandle-sdk) | TypeScript/JavaScript client for wallets and dApps |
 
 ## Contributing
 

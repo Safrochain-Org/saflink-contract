@@ -1,6 +1,6 @@
 # State Schema
 
-Storage layout for the SAFLink CosmWasm contract. Uses `cw-storage-plus` primitives.
+Storage layout for the SafHandle CosmWasm contract. Uses `cw-storage-plus` primitives.
 
 ## Overview
 

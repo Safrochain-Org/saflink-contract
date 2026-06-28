@@ -1,6 +1,6 @@
 # Security Model
 
-Threat model and mitigations for the SAFLink on-chain registry.
+Threat model and mitigations for the SafHandle on-chain registry.
 
 ## Assets
 
@@ -88,4 +88,4 @@ Threat model and mitigations for the SAFLink on-chain registry.
 
 **Do not open a public GitHub issue for security vulnerabilities.**
 
-Email [security@safrochain.com](mailto:security@safrochain.com) with `[saflink-contract]` in the subject.
+Email [security@safrochain.com](mailto:security@safrochain.com) with `[safhandle-contract]` in the subject.
