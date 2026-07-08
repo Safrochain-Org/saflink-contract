@@ -2,51 +2,51 @@
 
 Implementation phases for SafHandle contract and ecosystem.
 
-## Phase 1 — Specification (current)
+## Phase 1 — Specification
 
-**Status: In progress**
+**Status: Done**
 
 - [x] Open-source repository scaffold
 - [x] Contract API specification
 - [x] Fee and governance documentation
-- [x] Phone linking spec (on-chain, verification deferred)
 - [x] Network configuration examples
 - [x] CI for documentation and repo hygiene
 
 ## Phase 2 — Contract implementation
 
-**Target: Q3 2026**
+**Status: Done**
 
-- [ ] CosmWasm contract (`contracts/safhandle/`)
-- [ ] Unit tests and `cw-multi-test` integration tests
-- [ ] WASM optimizer build pipeline
-- [ ] Deployment scripts (`deployment/`)
-- [ ] Testnet deployment and address publication
-- [ ] Contract audit (recommended before mainnet)
+- [x] CosmWasm contract (`contracts/safhandle/`) — name registry
+- [x] Unit tests and `cw-multi-test` integration tests
+- [x] Hardened name validation (lowercase, alphanumeric + hyphen, anti-email, anti-unicode)
+- [x] WASM optimizer build pipeline
+- [x] Deployment script (`scripts/deploy-testnet.sh`)
+- [ ] Third-party contract audit (recommended before mainnet)
 
 ## Phase 3 — Testnet launch
 
-**Target: Q3–Q4 2026**
+**Status: In progress**
 
-- [ ] Deploy to `safro-testnet-1`
-- [ ] Update [config/testnet.json](../config/testnet.json) with contract address
+- [x] Deploy to `safro-testnet-1`
+- [x] Publish contract address in [config/testnet.json](../config/testnet.json)
 - [ ] SDK testnet integration ([safhandle-sdk](https://github.com/Safrochain-Org/safhandle-sdk))
 - [ ] Wallet partner integrations (beta)
 - [ ] Community testing and feedback
 
 ## Phase 4 — Mainnet launch
 
-**Target: Q4 2026**
+**Status: Planned**
 
 - [ ] Governance proposal for mainnet deployment
 - [ ] Deploy to `safrochain-1`
 - [ ] Publish WASM checksums and code ID
 - [ ] Safroutine Hub and ecosystem dApp integration
 
-## Phase 5 — Phone verification
+## Phase 5 — Phone linking & verification
 
-**Target: 2027**
+**Status: Deferred (built behind the `phone` Cargo feature, off in v1)**
 
+- [ ] Ship the `phone` feature in a deployed wasm (`LinkPhone` / `ReleasePhone`, phone registry, resolution)
 - [ ] Off-chain OTP verification service
 - [ ] `mark_phone_verified` authorization model
 - [ ] SDK verification flow

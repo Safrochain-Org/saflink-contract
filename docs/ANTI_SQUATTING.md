@@ -7,7 +7,7 @@ SafHandle uses economic and policy mechanisms to reduce name and phone squatting
 | Mechanism | Effect |
 | --- | --- |
 | **50 SAF name fee** | Raises cost of registering many names |
-| **100 SAF phone fee** | Higher cost for phone namespace |
+| **100 SAF phone fee** _(Phase 2)_ | Higher cost for phone namespace |
 | **No refund on release** | Squatters cannot recover fees when abandoning names |
 | **Governance-adjustable fees** | Community can raise fees if squatting increases |
 
@@ -18,8 +18,9 @@ Fees are not trivially bypassed — exact `usaf` amounts are enforced on every r
 | Rule | Anti-squatting effect |
 | --- | --- |
 | Minimum 3-character labels | Blocks single-letter premium grabs (`a.saf`) |
+| Numeric-only labels reserved | Blocks `123.saf`-style grabs |
 | Reserved name list | Protects protocol and brand names |
-| Character set restrictions | Prevents homograph / unicode confusion attacks |
+| Character set restrictions | Lowercase ASCII + digits + hyphen only; emails (`@`), stray dots, and non-ASCII / punycode are rejected — prevents homograph / unicode confusion |
 | Global uniqueness | One owner per normalized name |
 
 See [NAME_RULES.md](./NAME_RULES.md) for full validation rules.
@@ -54,7 +55,7 @@ The contract spec recommends **optional** per-block registration limits per addr
 | Phones per address | 1 active |
 | Registrations per address per day | 1 (future enhancement) |
 
-Phase 1 enforces one name and one phone per address. Daily rate limits may be added in a contract upgrade.
+v1 enforces one name per address (and one phone per address in the phone build). Daily rate limits may be added in a contract upgrade.
 
 ## No grace period (Phase 1)
 
@@ -64,9 +65,9 @@ Released names are immediately available for re-registration. Future phases may 
 - Renewal fees for long-held names
 - Expiration for inactive names
 
-## Phone squatting
+## Phone squatting _(Phase 2)_
 
-Phone numbers have a higher fee (100 SAF) and require Phase 2 verification for trusted status. Unverified phones resolve but display warnings — reducing value of squatting unowned numbers.
+When phone linking ships, phone numbers carry a higher fee (100 SAF) and require verification for trusted status. Unverified phones resolve but display warnings — reducing the value of squatting unowned numbers.
 
 ## Reporting abuse
 

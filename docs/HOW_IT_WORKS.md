@@ -1,6 +1,6 @@
 # How SafHandle Works
 
-SafHandle is a **name and phone registry** on Safrochain. Users register human-readable identifiers that resolve to `addr_safro` wallet addresses. Any wallet, dApp, or block explorer can query the registry without trusting a centralized server.
+SafHandle is a **short-name registry** on Safrochain (phone linking is a Phase 2 add-on). Users register human-readable identifiers that resolve to `addr_safro` wallet addresses. Any wallet, dApp, or block explorer can query the registry without trusting a centralized server.
 
 ## The problem
 
@@ -12,7 +12,7 @@ Cosmos-style addresses like `addr_safro1abc...xyz` are:
 
 ## The solution
 
-Register a short name or phone number on-chain. Send SAF to `john.saf` instead of a 50+ character address.
+Register a short name on-chain. Send SAF to `john.saf` instead of a 50+ character address. (Phone-number handles arrive in Phase 2.)
 
 ## Step-by-step flow
 
@@ -33,13 +33,13 @@ Bob wants to pay Alice. He types `john` in his wallet send form.
 2. The contract normalizes `john` to `john.saf`, looks up the record, and returns `addr_safro1alice...`.
 3. Bob confirms and sends SAF to the resolved address.
 
-### 3. Link a phone number
+### 3. Link a phone number _(Phase 2 — not in v1)_
 
-Alice wants recipients to send to `+243899123456`.
+Phone linking ships behind the `phone` Cargo feature and is compiled out of the v1 wasm. When enabled, Alice wants recipients to send to `243899123456`.
 
-1. Alice submits `link_phone` with E.164 number `+243899123456`.
+1. Alice submits `link_phone` with the bare-digit number `243899123456` (no `+`).
 2. She attaches **100 SAF** (100,000,000 `usaf`) as the phone link fee.
-3. The contract stores the link with `verified: false` (verification is Phase 2).
+3. The contract stores the link with `verified: false` (verification is a later phase).
 4. Resolution works immediately; unverified phones may show a warning in wallets.
 
 ### 4. Transfer ownership
@@ -55,9 +55,9 @@ Alice sells or gifts `john.saf` to Carol.
 | --- | --- | --- |
 | `john` | `john.saf` | Owner's `addr_safro` address |
 | `john.saf` | `john.saf` | Owner's `addr_safro` address |
-| `+243899123456` | `+243899123456` | Linked `addr_safro` address |
+| `243899123456` _(Phase 2)_ | `243899123456` | Linked `addr_safro` address |
 
-Phone inputs must be valid **E.164** format (leading `+`, country code, subscriber number).
+In the phone build, phone inputs are **bare digits** (country code + subscriber, no leading `+` or `0`). See [NAME_RULES.md](./NAME_RULES.md) for the full name validation rules (lowercase, alphanumeric + hyphen, no emails/unicode).
 
 ## Who uses SafHandle
 

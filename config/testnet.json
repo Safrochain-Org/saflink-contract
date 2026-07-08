@@ -11,8 +11,8 @@
   "rpc": "https://rpc.testnet.safrochain.com",
   "rest": "https://rest.testnet.safrochain.com",
   "ws": "wss://rpc.testnet.safrochain.com/websocket",
-  "explorer": "https://explorer.testnet.safrochain.com",
-  "contractAddress": "",
+  "explorer": "https://explorer.safrochain.com",
+  "contractAddress": "addr_safro1j6n2q333gy80pmpd6avss32y4nhd8deayv8m9x4uazt6zkdczk9sxjfun6",
   "gasPrice": "0.025usaf",
   "gasPriceSteps": {
     "low": 0.01,
@@ -22,8 +22,7 @@
   "role": "testing",
   "safhandle": {
     "nameRegistrationFeeUsaf": "50000000",
-    "phoneLinkFeeUsaf": "100000000",
-    "devModuleWallet": "",
+    "devModuleWallet": "addr_safro1qyzdpg5v9xepwn0jx65uxhjrq07t8v8w93qq7d",
     "governanceModule": "gov"
   }
 }

@@ -1,6 +1,6 @@
 # SafHandle Architecture
 
-SafHandle is a single **CosmWasm smart contract** deployed on Safrochain. It maintains two registries (short names and phone numbers), enforces fees, and exposes governance-updatable configuration.
+SafHandle is a single **CosmWasm smart contract** deployed on Safrochain. In v1 it maintains a **short-name registry**, enforces fees, and exposes governance-updatable configuration. A second **phone registry** ships behind the `phone` Cargo feature (Phase 2, compiled out of the v1 wasm).
 
 ## High-level diagram
 
@@ -32,18 +32,18 @@ flowchart TB
 | Responsibility | Details |
 | --- | --- |
 | Name registry | Map normalized short names to owner addresses |
-| Phone registry | Map E.164 numbers to owner addresses |
+| Phone registry _(phone feature)_ | Map bare-digit numbers to owner addresses |
 | Fee collection | Accept `usaf` fees on registration actions |
 | Fee routing | Send collected fees to dev module wallet |
 | Governance config | Store updatable fee amounts and admin params |
-| Queries | Resolve any name or phone to `addr_safro` |
+| Queries | Resolve a name (or phone, in the phone build) to `addr_safro` |
 
 ### Governance module
 
 Safrochain on-chain governance can update:
 
 - `name_registration_fee_usaf` (default: 50,000,000)
-- `phone_link_fee_usaf` (default: 100,000,000)
+- `phone_link_fee_usaf` (default: 100,000,000) — _phone feature only_
 - `dev_module_wallet` address
 - Reserved name list extensions
 
@@ -53,18 +53,18 @@ Governance executes `UpdateConfig` via authorized proposal — not callable by a
 
 All registration fees flow to a single **dev module wallet** account configured at instantiate. This account is controlled by the Safrochain development fund / module treasury.
 
-| Fee type | Default | Recipient |
-| --- | --- | --- |
-| Name registration | 50 SAF | Dev module wallet |
-| Phone link | 100 SAF | Dev module wallet |
+| Fee type | Default | Recipient | Availability |
+| --- | --- | --- | --- |
+| Name registration | 50 SAF | Dev module wallet | v1 |
+| Phone link | 100 SAF | Dev module wallet | Phase 2 |
 
 ### SDK layer (separate repo)
 
 The [safhandle-sdk](https://github.com/Safrochain-Org/safhandle-sdk) wraps contract queries and executes for wallets and dApps. It is not part of this contract repository but consumes the same message schema.
 
-### Phone verification (Phase 2)
+### Phone linking & verification (Phase 2)
 
-Phase 1 stores phone links on-chain with `verified: false`. Phase 2 adds an off-chain verification service that submits `MarkPhoneVerified` (or equivalent) after OTP/SMS proof. See [PHONE_LINKING.md](./PHONE_LINKING.md).
+Phone linking is not in v1. When the `phone` feature is enabled, links are stored on-chain with `verified: false`, and an off-chain verification service submits `MarkPhoneVerified` after OTP/SMS proof. See [PHONE_LINKING.md](./PHONE_LINKING.md).
 
 ## Data flow: name registration
 

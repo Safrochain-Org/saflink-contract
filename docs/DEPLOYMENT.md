@@ -1,6 +1,6 @@
 # Deployment Guide
 
-Target deployment workflow for the SafHandle CosmWasm contract on Safrochain testnet and mainnet. **Shell scripts are documented here but not yet implemented** — this phase is specification only.
+Deployment workflow for the SafHandle CosmWasm contract on Safrochain testnet and mainnet. A working testnet script lives at [scripts/deploy-testnet.sh](../scripts/deploy-testnet.sh) (store + instantiate). The `deployment/` layout below is the target structure for the fuller mainnet tooling.
 
 ## Prerequisites
 
@@ -51,9 +51,10 @@ cp deployment/.env.testnet.example deployment/.env.testnet
 ## Build WASM (future)
 
 ```bash
-# Optimizer (recommended)
+# Optimizer (recommended). Use 0.17.0+ (Rust 1.86): older tags ship Rust
+# 1.78/1.81 which cannot build cosmwasm-std 2.3.x's edition2024 dependencies.
 docker run --rm -v "$(pwd)":/code \
-  cosmwasm/optimizer:0.16.0
+  cosmwasm/optimizer:0.17.0
 
 # Output: artifacts/safhandle.wasm + artifacts/checksums.txt
 ```
@@ -85,11 +86,12 @@ Record `code_id` in `deployment/state/testnet.json`.
 {
   "native_denom": "usaf",
   "name_registration_fee_usaf": "50000000",
-  "phone_link_fee_usaf": "100000000",
   "dev_module_wallet": "addr_safro1...",
   "governance_admin": "addr_safro1..."
 }
 ```
+
+> v1 instantiate takes **no** `phone_link_fee_usaf` — `#[cw_serde]` denies unknown fields, so passing it fails. Add it back only when deploying a wasm built with `--features phone`.
 
 ```bash
 safrochaind tx wasm instantiate <CODE_ID> '<INSTANTIATE_JSON>' \

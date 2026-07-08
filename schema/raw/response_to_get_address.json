@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GetAddressResponse",
+  "type": "object",
+  "required": [
+    "address",
+    "normalized_key",
+    "record_type"
+  ],
+  "properties": {
+    "address": {
+      "type": "string"
+    },
+    "normalized_key": {
+      "type": "string"
+    },
+    "record_type": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

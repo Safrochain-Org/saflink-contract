@@ -2,13 +2,14 @@
 
 Message definitions for the SafHandle CosmWasm contract. Types use `cosmwasm-schema` (`#[cw_serde]`). Amounts are in `usaf` (6 decimal places).
 
+> **v1 vs. Phase 2.** The shipped v1 wasm registers **short names only**. Every phone message/query/field below (`LinkPhone`, `ReleasePhone`, `MarkPhoneVerified`, `ResolvePhone`, `PhoneRecord`, `phone_link_fee_usaf`, `verified`, `Handles.phone`) is **compiled out** unless the crate is built with `--features phone`. Because `#[cw_serde]` denies unknown fields, sending a phone field to a v1 contract is rejected. Fields marked _(phone feature)_ appear only in the phone build.
+
 ## InstantiateMsg
 
 ```json
 {
   "native_denom": "usaf",
   "name_registration_fee_usaf": "50000000",
-  "phone_link_fee_usaf": "100000000",
   "dev_module_wallet": "addr_safro1...",
   "governance_admin": "addr_safro1..."
 }
@@ -18,7 +19,7 @@ Message definitions for the SafHandle CosmWasm contract. Types use `cosmwasm-sch
 | --- | --- | --- |
 | `native_denom` | `String` | Fee denom, typically `usaf` |
 | `name_registration_fee_usaf` | `Uint128` | Default 50 SAF |
-| `phone_link_fee_usaf` | `Uint128` | Default 100 SAF |
+| `phone_link_fee_usaf` | `Uint128` | _(phone feature)_ Default 100 SAF — omit in v1 |
 | `dev_module_wallet` | `String` | Recipient of all registration fees |
 | `governance_admin` | `String` | Address authorized for config updates (governance module account) |
 
@@ -42,25 +43,27 @@ Register a short name for the sender.
 
 **Funds:** Exactly `name_registration_fee_usaf` of `native_denom`.
 
-**Errors:** `NameTaken`, `InvalidName`, `ReservedName`, `InsufficientFee`.
+**Errors:** `NameTaken`, `InvalidName`, `EmailNotAllowed`, `ReservedName`, `InsufficientFee`.
 
 ---
 
 ### LinkPhone
 
-Link an E.164 phone number to the sender's address.
+> **⚠️ Phase 2 only — not in the v1 build.** `LinkPhone`, `ReleasePhone`, `MarkPhoneVerified`, `ResolvePhone`, and `PhoneRecord` are compiled out unless the crate is built with `--features phone`. The v1 wasm does not expose them. See [PHONE_LINKING.md](./PHONE_LINKING.md).
+
+Link a phone number to the sender's address. Phones are stored as **bare digits — no leading `+`** (country code + subscriber, e.g. `243899123456`). A `+` or any separator is rejected.
 
 ```json
 {
   "link_phone": {
-    "phone": "+243899123456"
+    "phone": "243899123456"
   }
 }
 ```
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `phone` | `String` | Yes | E.164 format (`+` prefix) |
+| `phone` | `String` | Yes | Bare digits, 8–15 long, no leading `+` or `0` |
 
 **Funds:** Exactly `phone_link_fee_usaf` of `native_denom`.
 
@@ -99,14 +102,14 @@ Burn ownership and free the name for re-registration. Only the owner may call.
 
 ---
 
-### ReleasePhone
+### ReleasePhone _(phone feature)_
 
 Remove a phone link. Only the owner may call.
 
 ```json
 {
   "release_phone": {
-    "phone": "+243899123456"
+    "phone": "243899123456"
   }
 }
 ```
@@ -121,24 +124,23 @@ Update fee parameters and wallet routing. Callable only by `governance_admin`.
 {
   "update_config": {
     "name_registration_fee_usaf": "50000000",
-    "phone_link_fee_usaf": "100000000",
     "dev_module_wallet": "addr_safro1..."
   }
 }
 ```
 
-All fields are optional; omitted fields retain current values.
+All fields are optional; omitted fields retain current values. `phone_link_fee_usaf` is accepted only in the phone build _(phone feature)_.
 
 ---
 
-### MarkPhoneVerified (Phase 2)
+### MarkPhoneVerified _(phone feature)_
 
 Mark a phone as verified after off-chain OTP proof. Callable only by authorized verifier contract or governance.
 
 ```json
 {
   "mark_phone_verified": {
-    "phone": "+243899123456"
+    "phone": "243899123456"
   }
 }
 ```
@@ -157,20 +159,19 @@ Resolve a short name or phone number.
 }
 ```
 
-**Response:**
+**Response (v1):**
 
 ```json
 {
   "address": "addr_safro1...",
   "record_type": "name",
-  "normalized_key": "john.saf",
-  "verified": null
+  "normalized_key": "john.saf"
 }
 ```
 
-For phone records, `record_type` is `"phone"` and `verified` is `true` or `false`.
+The `verified` field exists only in the phone build _(phone feature)_. There, an all-digit input auto-resolves against the phone registry: `record_type` is `"phone"` and `verified` is `true` or `false`. In v1 an all-digit input is a numeric-only label, which is reserved → `InvalidName` / `ReservedName`.
 
-**Errors:** `NotFound`.
+**Errors:** `NotFound`, `InvalidName`, `EmailNotAllowed`.
 
 ---
 
@@ -188,14 +189,14 @@ Lookup by normalized name only.
 
 ---
 
-### ResolvePhone
+### ResolvePhone _(phone feature)_
 
-Lookup by E.164 phone.
+Lookup by bare-digit phone (no `+`).
 
 ```json
 {
   "resolve_phone": {
-    "phone": "+243899123456"
+    "phone": "243899123456"
   }
 }
 ```
@@ -228,26 +229,56 @@ Return full record for a name including owner and registration height.
 
 ---
 
-### PhoneRecord
+### PhoneRecord _(phone feature)_
 
 Return full record for a phone including owner and verification status.
 
 ```json
 {
   "phone_record": {
-    "phone": "+243899123456"
+    "phone": "243899123456"
   }
 }
 ```
+
+---
+
+### Handles
+
+Reverse lookup for an address. Backed by the owner indexes (`OWNER_NAMES`, plus
+`OWNER_PHONES` in the phone build), so it is a direct key read — never a scan.
+Unlike the forward resolvers, this **never errors** on a missing record; absent
+handles come back as `null`. In v1 the response has only a `name` field; the
+`phone` field is present only _(phone feature)_.
+
+```json
+{
+  "handles": {
+    "address": "addr_safro1..."
+  }
+}
+```
+
+**Response (phone build shown; v1 omits `phone`):**
+
+```json
+{
+  "name": "john.saf",
+  "phone": "243899123456"
+}
+```
+
+Either field is `null` when the address owns no record of that kind.
 
 ## Events (attributes)
 
 | Action | Key attributes |
 | --- | --- |
 | `register_name` | `name`, `owner`, `fee_usaf` |
-| `link_phone` | `phone`, `owner`, `fee_usaf`, `verified=false` |
 | `transfer_name` | `name`, `from`, `to` |
+| `release_name` | `name`, `owner` |
 | `update_config` | `updated_by` |
+| `link_phone` _(phone feature)_ | `phone`, `owner`, `fee_usaf`, `verified=false` |
 
 ## SDK mapping
 

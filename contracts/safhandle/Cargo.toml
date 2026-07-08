@@ -1,0 +1,30 @@
+[package]
+name = "safhandle"
+description = "SafHandle CosmWasm registry — short names and phone links on Safrochain"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Disable the exported entry points so the crate can be used as a library
+# dependency (e.g. by a future verifier contract) without symbol clashes.
+library = []
+# Phone linking is deferred to Phase 2. The v1 wasm is built WITHOUT this
+# feature, so all phone messages, queries, state, and validation are compiled
+# out entirely. Build with `--features phone` to re-enable the Phase 2 path.
+phone = []
+
+[dependencies]
+cosmwasm-std = { workspace = true }
+cosmwasm-schema = { workspace = true }
+cw-storage-plus = { workspace = true }
+cw2 = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+cw-multi-test = { workspace = true }
+anyhow = "1"

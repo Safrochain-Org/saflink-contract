@@ -1,27 +1,29 @@
 # Phone Linking
 
-SafHandle supports linking **E.164 phone numbers** to `addr_safro` wallet addresses. Phone links are stored **on-chain from Phase 1**. Mobile number **verification is deferred to Phase 2** via an off-chain service.
+> **⚠️ Not in v1.** Phone linking is deferred to **Phase 2** and is **compiled out of the v1 build**. It lives behind the Cargo feature `phone` (off by default); the shipped v1 wasm exposes no `LinkPhone` / `ReleasePhone` / `MarkPhoneVerified` messages, no `ResolvePhone` / `PhoneRecord` queries, and no phone state. Build with `--features phone` to enable the flows described below. This document is the Phase 2 design reference.
+
+When enabled, SafHandle links phone numbers to `addr_safro` wallet addresses. Numbers are stored as **bare digits (no leading `+`)**. Mobile-number **verification** is layered on later via an off-chain service.
 
 ## Overview
 
-| Phase | Capability |
+| Stage | Capability |
 | --- | --- |
-| **Phase 1** (current spec) | Register, resolve, transfer, release phone links on-chain |
-| **Phase 2** | Off-chain OTP/SMS verification; on-chain `verified` flag |
+| **Phone feature** (`--features phone`) | Register, resolve, transfer, release phone links on-chain (`verified: false`) |
+| **Verification** (later) | Off-chain OTP/SMS verification; on-chain `verified` flag via `mark_phone_verified` |
 
-## E.164 format
+## Phone number format
 
-All phone numbers must be normalized to **E.164**:
+Numbers are stored as **bare digits** — the contract rejects `+`, spaces, and separators:
 
 | Rule | Example |
 | --- | --- |
-| Leading `+` required | `+243899123456` |
-| Country code + subscriber number | `+243` (DRC) + `899123456` |
-| No spaces, dashes, or parentheses | `+243899123456` not `+243 899 123 456` |
+| Digits only, no leading `+` | `243899123456` (not `+243899123456`) |
+| Country code + subscriber number | `243` (DRC) + `899123456` |
+| 8–15 digits, no leading `0` | `243899123456` |
 
-Invalid formats return `InvalidPhone` at registration.
+Invalid formats return `InvalidPhone` at registration. (A legacy `+`-prefixed key is re-keyed to bare digits by `migrate`.)
 
-## Registration flow (Phase 1)
+## Registration flow
 
 ```mermaid
 sequenceDiagram
@@ -30,16 +32,16 @@ sequenceDiagram
     participant Contract
     participant DevWallet
 
-    User->>Wallet: Link +243899123456
+    User->>Wallet: Link 243899123456
     Wallet->>Contract: link_phone + 100 SAF
     Contract->>DevWallet: Transfer fee
     Contract->>Contract: Store phone, verified=false
     Contract-->>Wallet: Success
 ```
 
-1. User submits `link_phone` with E.164 number.
+1. User submits `link_phone` with a bare-digit number.
 2. User pays **100 SAF** fee.
-3. Contract stores `+243899123456 → addr_safro` with `verified: false`.
+3. Contract stores `243899123456 → addr_safro` with `verified: false`.
 4. Resolution returns the address immediately.
 
 ## Resolution behavior
@@ -77,9 +79,9 @@ sequenceDiagram
 - Send OTP via SMS or carrier API
 - Validate user-submitted code
 - Submit authorized `mark_phone_verified` message to contract
-- Never store phone numbers on-chain beyond the E.164 key already registered
+- Never store phone numbers on-chain beyond the bare-digit key already registered
 
-### Authorization model (Phase 2)
+### Authorization model
 
 Only addresses on an **allowlist** (set via governance) may call `mark_phone_verified`:
 
@@ -90,7 +92,7 @@ Only addresses on an **allowlist** (set via governance) may call `mark_phone_ver
 
 | Data | On-chain | Off-chain |
 | --- | --- | --- |
-| E.164 phone number | Yes (as registry key) | Verification logs (minimized) |
+| Phone number (bare digits) | Yes (as registry key) | Verification logs (minimized) |
 | OTP codes | Never | Verifier service (ephemeral) |
 | Wallet address | Yes | — |
 
@@ -98,11 +100,11 @@ Phone numbers on a public chain are visible to anyone. Users should be informed 
 
 ## One phone per address
 
-Each address may link **one** phone number in Phase 1. Re-linking requires `release_phone` first.
+Each address may link **one** phone number. Re-linking requires `release_phone` first.
 
 ## Collision policy
 
-Each E.164 number is globally unique in the registry. First successful `link_phone` wins.
+Each phone number is globally unique in the registry. First successful `link_phone` wins.
 
 ## SDK integration
 

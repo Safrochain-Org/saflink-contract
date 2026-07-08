@@ -21,27 +21,32 @@ At instantiate, set `--admin` to the **governance module account** or a dedicate
 
 **Prefer migration** to preserve the canonical contract address used by wallets and the SDK.
 
-## MigrateMsg (specification)
+## MigrateMsg
+
+The actual migrate payload has a single optional field:
 
 ```json
 {
-  "migrate": {
-    "add_reserved_names": ["newbrand"],
-    "set_verifier": {
-      "address": "addr_safro1...",
-      "authorized": true
-    }
-  }
+  "add_reserved_names": ["newbrand"]
 }
 ```
 
-Migration messages should be **additive only** — never delete user registrations.
+```rust
+pub struct MigrateMsg {
+    /// Additive-only: extend the reserved name list on upgrade.
+    pub add_reserved_names: Option<Vec<String>>,
+}
+```
+
+`migrate` also bumps the stored `cw2` contract version. In the phone build it
+additionally re-keys any legacy `+243…` phone entries to bare digits `243…`
+(idempotent). Migration is **additive only** — it never deletes user registrations.
 
 ## Migration procedure
 
 ```bash
 # 1. Build new WASM
-docker run --rm -v "$(pwd)":/code cosmwasm/optimizer:0.16.0
+docker run --rm -v "$(pwd)":/code cosmwasm/optimizer:0.17.0
 
 # 2. Store new code
 safrochaind tx wasm store artifacts/safhandle.wasm ...
@@ -55,8 +60,8 @@ safrochaind tx wasm migrate <CONTRACT_ADDR> <NEW_CODE_ID> '<MIGRATE_JSON>' \
 
 ## State compatibility rules
 
-1. **Never change Map key formats** for `NAMES` or `PHONES`.
-2. New struct fields use `Option<T>` with `None` defaults in migrate handler.
+1. **Do not change Map key formats** for `NAMES` (or `PHONES` in the phone build) without a re-keying pass in the `migrate` handler — as done for the legacy `+`→bare-digit phone migration.
+2. New struct fields use `Option<T>` with `None` defaults in the migrate handler.
 3. Run integration tests against migrated state before mainnet.
 4. Publish migration notes in `CHANGELOG.md` and GitHub Release.
 
@@ -81,8 +86,16 @@ Mainnet migrations should go through governance:
 
 ## Versioning
 
+Contract version is tracked via `cw2` (`set_contract_version`) as `safrochain:safhandle`.
+
 | Contract version | Code ID (testnet) | Code ID (mainnet) |
 | --- | --- | --- |
-| v0.0.0-spec | — | — (not deployed) |
+| v1.0.0 (names only, v1) | see [config/testnet.json](../config/testnet.json) | — (not deployed) |
 
 Update this table after each deployment.
+
+> **v1.0.0 is a fresh deployment, not a migrate.** The pre-v1 build stored a
+> `Config` with a `phone_link_fee_usaf` field. Because `#[cw_serde]` denies
+> unknown fields, migrating an old instance to the v1 (name-only) code would
+> fail to deserialize the stored `Config`. Store a new code ID and instantiate
+> a new contract instead of migrating in place.
