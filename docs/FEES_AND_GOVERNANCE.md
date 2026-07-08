@@ -4,12 +4,12 @@ SafHandle charges fixed fees for registration actions. Fees are paid in `usaf` (
 
 ## Default fees
 
-| Action | Display | Minimal units (`usaf`) | Config key |
-| --- | --- | --- | --- |
-| Register short name | **50 SAF** | `50000000` (`50_000_000`) | `name_registration_fee_usaf` |
-| Link phone number | **100 SAF** | `100000000` (`100_000_000`) | `phone_link_fee_usaf` |
+| Action | Display | Minimal units (`usaf`) | Config key | Availability |
+| --- | --- | --- | --- | --- |
+| Register short name | **50 SAF** | `50000000` (`50_000_000`) | `name_registration_fee_usaf` | v1 |
+| Link phone number | **100 SAF** | `100000000` (`100_000_000`) | `phone_link_fee_usaf` | Phase 2 (`--features phone`) |
 
-These defaults are set at `instantiate` and mirrored in [config/testnet.json](../config/testnet.json) and [config/mainnet.json](../config/mainnet.json).
+The name fee is set at `instantiate`; `phone_link_fee_usaf` applies only to the phone build. Defaults are mirrored in [config/testnet.json](../config/testnet.json) and [config/mainnet.json](../config/mainnet.json).
 
 ## Fee collection
 
@@ -38,9 +38,9 @@ Governance (via `governance_admin` address) may update:
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `name_registration_fee_usaf` | `Uint128` | Short name fee |
-| `phone_link_fee_usaf` | `Uint128` | Phone link fee |
+| `phone_link_fee_usaf` | `Uint128` | Phone link fee — _phone build only_ |
 | `dev_module_wallet` | `String` | Fee recipient |
-| `reserved_names` | `Vec<String>` | Additional blocked names |
+| `reserved_names` | `Vec<String>` | Additional blocked names (extended via `MigrateMsg.add_reserved_names`) |
 
 ### Governance flow
 

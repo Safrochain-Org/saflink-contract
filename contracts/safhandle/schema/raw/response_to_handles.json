@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HandlesResponse",
+  "description": "Reverse-lookup result. Each field is `None` when the address owns no record of that kind. See `docs/CONTRACT_API.md`.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

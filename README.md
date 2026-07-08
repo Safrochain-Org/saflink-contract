@@ -17,9 +17,9 @@
 
 ---
 
-> **Status: Specification / Documentation phase.** CosmWasm source code and deployment artifacts will be added in a follow-up milestone. This repository defines the on-chain registry design and open-source project structure.
+> **Status: v1 implemented and deployed to testnet.** The CosmWasm contract is built, covered by `cw-multi-test` integration tests, and live on `safro-testnet-1`. **v1 registers short names only** — phone linking is a Phase 2 feature compiled out of the shipped wasm (Cargo feature `phone`, off by default).
 
-**SafHandle** lets users send SAF to short names like `john.saf` or phone numbers like `+243899123456` instead of long `addr_safro1...` addresses. This repository contains the **CosmWasm smart contract** specification and deployment documentation.
+**SafHandle** lets users send SAF to short names like `john.saf` instead of long `addr_safro1...` addresses. This repository contains the **CosmWasm smart contract**, its tests, and deployment documentation. Phone-number handles are planned for Phase 2.
 
 > **Read the full explanation:** [docs/HOW_IT_WORKS.md](./docs/HOW_IT_WORKS.md)
 
@@ -30,7 +30,7 @@
 | Long, error-prone wallet addresses | Human-readable short names (`john`, `john.saf`) |
 | Copy-paste friction in P2P payments | Resolve a name or phone to `addr_safro` in one query |
 | No standard name registry on Safrochain | Canonical on-chain registry any wallet or dApp can query |
-| Phone-based payments off-chain only | On-chain phone link now; off-chain verification in Phase 2 |
+| Phone-based payments off-chain only | On-chain phone links planned for Phase 2 (see [PHONE_LINKING.md](./docs/PHONE_LINKING.md)) |
 
 ## How it works
 
@@ -58,10 +58,10 @@ sequenceDiagram
 
 ## Fees
 
-| Action | Default fee | Routing |
-| --- | --- | --- |
-| Register short name | **50 SAF** | Dev module wallet |
-| Link phone number | **100 SAF** | Dev module wallet |
+| Action | Default fee | Routing | Availability |
+| --- | --- | --- | --- |
+| Register short name | **50 SAF** | Dev module wallet | v1 |
+| Link phone number | **100 SAF** | Dev module wallet | Phase 2 |
 
 Fees are **governance-updatable**. See [docs/FEES_AND_GOVERNANCE.md](./docs/FEES_AND_GOVERNANCE.md).
 
@@ -83,29 +83,36 @@ Fees are **governance-updatable**. See [docs/FEES_AND_GOVERNANCE.md](./docs/FEES
 | [SECURITY_MODEL.md](./docs/SECURITY_MODEL.md) | Threat model |
 | [ROADMAP.md](./docs/ROADMAP.md) | Implementation phases |
 
-## Planned repository layout
+## Repository layout
 
 ```text
 contracts/safhandle/
 ├── Cargo.toml
 ├── src/
-│   ├── contract.rs
-│   ├── msg.rs
-│   ├── state.rs
-│   ├── error.rs
-│   ├── fees.rs
-│   └── names.rs
+│   ├── contract.rs     # entry points: instantiate / execute / query / migrate
+│   ├── msg.rs          # InstantiateMsg / ExecuteMsg / QueryMsg / MigrateMsg
+│   ├── state.rs        # Config, NameRecord, storage Maps/Items
+│   ├── error.rs        # ContractError variants
+│   ├── validation.rs   # name normalization + hardened validation
+│   ├── helpers.rs      # fee assertion helper
+│   ├── lib.rs
+│   └── bin/schema.rs   # JSON schema generator
 ├── tests/
-└── artifacts/
-    └── checksums.txt
-deployment/
-├── deploy.sh
-├── migrate.sh
-└── lib/
+│   └── integration.rs  # cw-multi-test coverage
+└── schema/             # generated JSON schema (gitignored)
+scripts/
+└── deploy-testnet.sh   # store + instantiate on testnet
+artifacts/
+├── safhandle.wasm      # optimized build (gitignored)
+└── checksums.txt
 config/
 ├── testnet.json
 └── mainnet.json
 ```
+
+Phone linking code (state, messages, queries, validation) also lives in `src/`
+but is compiled out unless built with `--features phone`. See
+[PHONE_LINKING.md](./docs/PHONE_LINKING.md).
 
 ## Network configuration
 

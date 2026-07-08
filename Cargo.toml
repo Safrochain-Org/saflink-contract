@@ -1,0 +1,28 @@
+[workspace]
+members = ["contracts/*"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+version = "1.0.0"
+license = "MIT"
+repository = "https://github.com/Safrochain-Org/safhandle-contract"
+
+[workspace.dependencies]
+cosmwasm-std = "2.1"
+cosmwasm-schema = "2.1"
+cw-storage-plus = "2.0"
+cw2 = "2.0"
+thiserror = "1.0"
+cw-multi-test = "2.1"
+
+# Release profile tuned for CosmWasm wasm artifacts.
+[profile.release]
+opt-level = "z"
+debug = false
+rpath = false
+lto = true
+overflow-checks = true
+codegen-units = 1
+panic = "abort"
+incremental = false

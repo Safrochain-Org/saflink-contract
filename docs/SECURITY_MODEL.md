@@ -7,10 +7,10 @@ Threat model and mitigations for the SafHandle on-chain registry.
 | Asset | Sensitivity |
 | --- | --- |
 | Name → address mappings | High (wrong mapping = lost funds) |
-| Phone → address mappings | High |
+| Phone → address mappings _(Phase 2)_ | High |
 | Fee routing configuration | Medium (misrouting diverts revenue) |
 | Reserved name list | Low |
-| User phone numbers (on-chain) | Medium (public visibility) |
+| User phone numbers (on-chain) _(Phase 2)_ | Medium (public visibility) |
 
 ## Threat actors
 
@@ -28,8 +28,9 @@ Threat model and mitigations for the SafHandle on-chain registry.
 
 | Threat | Mitigation |
 | --- | --- |
-| Fee bypass | Strict `info.funds` validation |
-| Name squatting | 50/100 SAF fees, min length, reserved list |
+| Fee bypass | Strict `info.funds` validation (exact amount, single denom) |
+| Name squatting | Registration fee, min length, reserved + numeric-only blocks |
+| Homograph / email spoofing | Lowercase-ASCII-only charset; `@` (email), stray dots, non-ASCII/unicode, and punycode `xn--` all rejected |
 | Double registration | Map uniqueness checks |
 | Invalid addresses | Bech32 validation on `addr_safro` prefix |
 
@@ -48,7 +49,7 @@ Threat model and mitigations for the SafHandle on-chain registry.
 | Dev wallet redirect | `UpdateConfig` only via `governance_admin` |
 | Forced name transfer | Not implemented — owner-only transfer |
 
-### Phone privacy (Phase 1)
+### Phone privacy (Phase 2)
 
 | Threat | Mitigation |
 | --- | --- |

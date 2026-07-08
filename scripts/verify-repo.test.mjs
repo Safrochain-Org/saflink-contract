@@ -18,7 +18,7 @@ test("CI workflow exists", () => {
 test("network config includes safhandle fees", () => {
   const testnet = JSON.parse(readFileSync(join(root, "config/testnet.json"), "utf8"));
   assert.equal(testnet.safhandle.nameRegistrationFeeUsaf, "50000000");
-  assert.equal(testnet.safhandle.phoneLinkFeeUsaf, "100000000");
+  // v1 is name-only; phone linking (and its fee) is deferred to Phase 2.
   assert.equal(testnet.chainId, "safro-testnet-1");
 });
 

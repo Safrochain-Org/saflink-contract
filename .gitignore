@@ -12,12 +12,15 @@ artifacts/*.wasm
 !deployment/.env.*.example
 deployment/state/
 
-# Editor and OS
+# Editor, OS, and local agent tooling
 .DS_Store
 .idea/
 .vscode/
 *.swp
 *.swo
+.claude/
 
 # Node (doc tooling)
 node_modules/
+
+.info

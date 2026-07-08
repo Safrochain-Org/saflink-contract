@@ -1,0 +1,17 @@
+# Wasm build flags, scoped to the wasm target only (native `cargo test` is
+# unaffected):
+#   * link-arg=--import-undefined  — emit CosmWasm host fns (db_read,
+#     addr_validate, ...) as wasm imports instead of failing on undefined
+#     symbols. Needed because rustc 1.96/LLVM 22 no longer marks them itself.
+#   * target-feature=-...          — disable post-MVP wasm extensions that
+#     recent rustc enables by default but the CosmWasm VM rejects
+#     (bulk-memory, reference-types, multivalue). Keeps the artifact loadable
+#     on-chain. The Docker optimizer applies the same restriction.
+[target.wasm32-unknown-unknown]
+rustflags = [
+    "-C", "link-arg=--import-undefined",
+    "-C", "target-feature=-bulk-memory,-reference-types,-multivalue",
+]
+
+[alias]
+wasm = "build --release --lib --target wasm32-unknown-unknown -p safhandle"
